@@ -2,6 +2,8 @@ extends Node2D
 @onready var ani:AnimatedSprite2D=$AnimatedSprite2D
 @export var open_sfx:AudioStream
 var can_open: bool = false
+#防止连点
+var is_open:bool=false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -9,7 +11,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if Input.is_action_just_pressed("interact") and can_open:
+	if Input.is_action_just_pressed("interact") and can_open and not is_open:
 		if InventoryManagement.get_item_count("Key") >= 1:
 			open_chest()
 		else:
@@ -17,6 +19,7 @@ func _process(delta: float) -> void:
 
 func open_chest() -> void:
 	get_tree().paused=true
+	is_open=true
 	InventoryManagement.remove_item("Key", 1)
 	if open_sfx:
 		AudioManager.play_sfx(open_sfx)
