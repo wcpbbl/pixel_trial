@@ -10,10 +10,12 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	timer+=delta
-	if timer>3:
+	if timer>1:
 		timer=0
+		#最大敌人数也随着等级增加而提升（8→每级加8
+		var max_enemies:int =Weapon2.power*8
 		#检查有几个敌人，如果小于5就增加新敌人
-		if get_child_count()<5:
+		if get_child_count()<max_enemies:
 			var enemy:Enemy = enemy_scene.instantiate() as Enemy
 			add_child(enemy)
 			#随机位置

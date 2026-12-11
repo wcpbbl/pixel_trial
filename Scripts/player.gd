@@ -48,7 +48,8 @@ func _physics_process(delta: float) -> void:
 func check_enemy_overlap():
 	for area in body_area.get_overlapping_areas():
 		if area.name=="EnemyAttackArea":
-			be_hit(10)	
+			#敵人攻擊力也隨武器等級提升
+			be_hit(10+(Weapon2.power-1)*5)	
 func frame_changed():
 	if not ani:
 		return 
@@ -78,4 +79,4 @@ func be_hit(value:int):
 
 func _on_player_body_area_2d_area_entered(area: Area2D) -> void:
 	if area.name=="EnemyAttackArea":
-		be_hit(10)
+		be_hit(10+(Weapon2.power-1)*5)

@@ -59,17 +59,19 @@ func show_text(text:String,have_buttons:bool=false):
 
 
 func _on_upgrade_btn_pressed() -> void:
+	#升级所需晶石随等级提升
+	var need=20+(Weapon2.power-1)*10
 	#先看武器有没有达到最大等级
 	if Weapon2.power>=5:
 		show_text("Whoa, slow down! Your weapon is already maxed out!",true)
-	elif InventoryManagement.get_item_count("Crystal")>=20:
-		#升级，用掉20个晶石
-		InventoryManagement.remove_item("Crystal", 20)
+	elif InventoryManagement.get_item_count("Crystal")>=need:
+		#升级，用掉need个晶石
+		InventoryManagement.remove_item("Crystal", need)
 		EventManager.power_up.emit()
 		show_text("Boom! Lv.%d unlocked. Now go poke some monsters!" % Weapon2.power, true)
 		Tip.instance.show_tip("Weapon Power Up!")
 	else:
-		show_text("Nice try! Come back when you have 20 Crystals.",true)
+		show_text("Nice try! Come back when you have %d Crystals."%need,true)
 
 
 func _on_heal_btn_pressed() -> void:
@@ -84,13 +86,13 @@ func _on_heal_btn_pressed() -> void:
 func _on_key_btn_pressed() -> void:
 	if InventoryManagement.get_item_count("Key")>=1:
 		show_text("You already have the Key! Why are you still staring at me?",true)
-	elif InventoryManagement.get_item_count("Crystal")>=666:
-		show_text("666 Crystals well spent! Here's your shiny Chest Key!",true)
-		InventoryManagement.remove_item("Crystal", 666)
+	elif InventoryManagement.get_item_count("Crystal")>=1314:
+		show_text("1314 Crystals well spent! Here's your shiny Chest Key!",true)
+		InventoryManagement.remove_item("Crystal", 1314)
 		InventoryManagement.add_item("Key",1)
 		Tip.instance.show_tip("Get the key!")
 	else:
-		show_text("Nice try! Come back when you have 666 Crystals.",true)
+		show_text("Nice try! Come back when you have 1314 Crystals.",true)
 		
 
 func _on_cancel_btn_pressed() -> void:

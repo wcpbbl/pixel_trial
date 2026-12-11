@@ -36,21 +36,25 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if state==State.idle:
 		ani.play("idle")
-		if timer>2:
+		if timer>1:
 			timer=0
 			state = State.run
 			return
 	if state==State.run:
 		ani.play("run")
-		if timer>3:
+		if timer>5:
 			timer=0
 			state = State.idle
 			return
-		#获取一个方向
-		if timer==0:
-			dir = Vector2.from_angle(randi_range(0,360))
+		#找到玩家的方向 玩家-敌人向量 朝着玩家移动，并且归一化向量
+		var player=get_tree().get_first_node_in_group("Player")
+		if player:
+			dir=(player.global_position-global_position).normalized()
+			
+		#速度随power变化(每升一级+10
 		#朝上面的方向移动
-		velocity = dir*10
+		var move_speed:float=10.0+(Weapon2.power-1)*10.0
+		velocity = dir*move_speed
 		move_and_slide()
 		#翻转
 		if velocity.x>0:
@@ -89,9 +93,9 @@ func get_hit(value:int,player_position:Vector2):
 		#播放死亡音效
 		AudioManager.play_sfx(die_sfx)
 		#添加物品到背包
-		InventoryManagement.add_item("Crystal",1000)
+		InventoryManagement.add_item("Crystal",5)
 		#触发提示信息
 		var count=InventoryManagement.get_item_count("Crystal")
-		Tip.instance.show_tip("Get Crystal x1!")
+		Tip.instance.show_tip("Get Crystal x5!")
 			
 		queue_free()
