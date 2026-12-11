@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://cgjsofm3h3h5l"]
+
+[ext_resource type="Script" uid="uid://rfsvqwx3gtk7" path="res://Scripts/start_menu.gd" id="1_a43kq"]
+[ext_resource type="AudioStream" uid="uid://c25vm4k6s3uwb" path="res://Audio/startGame.wav" id="2_626he"]
+[ext_resource type="Texture2D" uid="uid://bnpfywgv3s26p" path="res://Images/Start_bg.jpg" id="3_8u0lp"]
+[ext_resource type="Texture2D" uid="uid://bgmun0dbkubwb" path="res://Images/start_button.png" id="4_i2i62"]
+
+[node name="StartMenu" type="Control" unique_id=1457481817]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_a43kq")
+start_sfx = ExtResource("2_626he")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1160730603]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_8u0lp")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=1046529774]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.035
+anchor_bottom = 0.062000003
+offset_left = 452.0
+offset_top = 504.0
+offset_right = 642.68
+offset_bottom = 579.824
+texture_normal = ExtResource("4_i2i62")
+ignore_texture_size = true
+stretch_mode = 5
+
+[connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]

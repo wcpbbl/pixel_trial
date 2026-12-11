@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://vi7v8xmql8f0"]
+
+[ext_resource type="Texture2D" uid="uid://dlac3m2xnv8ci" path="res://Images/NPC.png" id="1_acqhf"]
+[ext_resource type="Script" uid="uid://ljmwij8wmaou" path="res://Scripts/npc.gd" id="2_xxsvc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xxsvc"]
+atlas = ExtResource("1_acqhf")
+region = Rect2(0, 34, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g6unj"]
+atlas = ExtResource("1_acqhf")
+region = Rect2(0, 51, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5wdep"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xxsvc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g6unj")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5wdep"]
+radius = 12.0415945
+
+[node name="NPC" type="AnimatedSprite2D" unique_id=673509183]
+sprite_frames = SubResource("SpriteFrames_5wdep")
+frame_progress = 0.06391957
+script = ExtResource("2_xxsvc")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1644533837]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=281355858]
+shape = SubResource("CircleShape2D_5wdep")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited"]

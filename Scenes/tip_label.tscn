@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bholdnb6uahx5"]
+
+[ext_resource type="Script" uid="uid://cbatwmrb6o3ko" path="res://Scripts/tip_label.gd" id="1_gg0lm"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_5wdep"]
+font_size = 35
+font_color = Color(0, 0.5882353, 0.9372549, 1)
+outline_size = 2
+
+[node name="TipLabel" type="Label" unique_id=1805046089]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 65.0
+offset_right = 3.0
+offset_bottom = 65.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "123456"
+label_settings = SubResource("LabelSettings_5wdep")
+horizontal_alignment = 1
+script = ExtResource("1_gg0lm")

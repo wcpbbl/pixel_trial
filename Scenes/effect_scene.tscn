@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://b2j6nvdc7l37f"]
+
+[ext_resource type="Script" uid="uid://c7gtaeaecsyuq" path="res://Scripts/effect_scene.gd" id="1_55pl2"]
+[ext_resource type="Texture2D" uid="uid://bhki454ungt7w" path="res://Images/button.png" id="2_jg5wd"]
+
+[sub_resource type="Curve" id="Curve_vphgy"]
+_data = [Vector2(0.009090908, 0.9964789), 0.0, 0.0, 0, 0, Vector2(0.6386364, 0.8380282), 0.0, 0.0, 0, 0, Vector2(1, 0.31690145), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_3yhf4"]
+colors = PackedColorArray(0.2784314, 0.45882353, 0.5686275, 1, 0.2784314, 0.45882353, 0.5686275, 0.31764707)
+
+[node name="EffectScene" type="Node2D" unique_id=1513881543]
+script = ExtResource("1_55pl2")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1507310935]
+emitting = false
+texture = ExtResource("2_jg5wd")
+lifetime = 0.3
+one_shot = true
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 30.0
+initial_velocity_max = 30.0
+angle_max = 342.8
+scale_amount_min = 0.1
+scale_amount_max = 0.1
+scale_amount_curve = SubResource("Curve_vphgy")
+color = Color(0.2784314, 0.45882353, 0.5686275, 1)
+color_ramp = SubResource("Gradient_3yhf4")

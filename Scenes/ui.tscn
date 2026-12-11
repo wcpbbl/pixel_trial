@@ -1,0 +1,517 @@
+[gd_scene format=3 uid="uid://ded7utpb52io6"]
+
+[ext_resource type="Script" uid="uid://ckqf3ecgfivja" path="res://Scripts/weapon_ui.gd" id="1_ibotj"]
+[ext_resource type="Texture2D" uid="uid://bhki454ungt7w" path="res://Images/button.png" id="1_nltto"]
+[ext_resource type="Texture2D" uid="uid://cs6grhil3equl" path="res://Images/button2.png" id="2_ibotj"]
+[ext_resource type="Texture2D" uid="uid://dsflf8qpmloif" path="res://Images/weapon1.png" id="3_n5ude"]
+[ext_resource type="Texture2D" uid="uid://dnrx43iyp66qq" path="res://Images/weapon2.png" id="4_y4yjw"]
+[ext_resource type="Script" uid="uid://ug5hh4lkeqtm" path="res://Scripts/tip.gd" id="6_m78vo"]
+[ext_resource type="PackedScene" uid="uid://bholdnb6uahx5" path="res://Scenes/tip_label.tscn" id="7_smcll"]
+[ext_resource type="AudioStream" uid="uid://ej8ggtodqrn3" path="res://Audio/pickupCoin.wav" id="8_mmixe"]
+[ext_resource type="Script" uid="uid://co47gfu1fy83c" path="res://Scripts/dialogue.gd" id="8_ryf15"]
+[ext_resource type="AudioStream" uid="uid://r7av6xcbtmdu" path="res://Audio/dialogue_blip.wav" id="10_nt8jn"]
+[ext_resource type="Script" uid="uid://c7qngqujdpjff" path="res://Scripts/game_over.gd" id="11_g0wmg"]
+[ext_resource type="AudioStream" uid="uid://byahw2u8r6k7e" path="res://Audio/364929__jofae__game-die.mp3" id="12_4vbiv"]
+[ext_resource type="Script" uid="uid://c8a4xoxg2ulac" path="res://Scripts/player_hp_bar.gd" id="13_3r70p"]
+[ext_resource type="Texture2D" uid="uid://637a2od51c7x" path="res://Images/panel.png" id="14_smy1h"]
+[ext_resource type="Script" uid="uid://cjjcqkyftonmy" path="res://Scripts/inventory_panel.gd" id="15_lkjmk"]
+[ext_resource type="Texture2D" uid="uid://djfktx2tx4xsj" path="res://Images/slot.png" id="16_d42i4"]
+[ext_resource type="Texture2D" uid="uid://bcosqey650j5j" path="res://Images/inventory_btn.png" id="17_fcexb"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_5wdep"]
+
+[sub_resource type="InputEventKey" id="InputEventKey_waa4j"]
+device = -1
+keycode = 81
+unicode = 113
+
+[sub_resource type="Shortcut" id="Shortcut_elr85"]
+events = [SubResource("InputEventKey_waa4j")]
+
+[sub_resource type="InputEventKey" id="InputEventKey_ok7cu"]
+device = -1
+keycode = 69
+unicode = 101
+
+[sub_resource type="Shortcut" id="Shortcut_usuxc"]
+events = [SubResource("InputEventKey_ok7cu")]
+
+[sub_resource type="LabelSettings" id="LabelSettings_elr85"]
+font_size = 40
+font_color = Color(0.827451, 0.8235294, 0, 0.8627451)
+outline_size = 2
+outline_color = Color(0.57215047, 0.99999994, 0.8262014, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5wdep"]
+bg_color = Color(0.19, 0.19, 0.19, 0.7137255)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_elr85"]
+bg_color = Color(0.92, 0, 0.015333099, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3r70p"]
+font_size = 36
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_5wdep"]
+font_size = 26
+shadow_size = 15
+shadow_color = Color(0, 0, 0, 0.94509804)
+
+[node name="UI" type="Control" unique_id=148725044]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="Control" parent="." unique_id=867593612]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -161.5
+offset_top = -91.0
+offset_right = 161.5
+grow_horizontal = 2
+grow_vertical = 0
+script = ExtResource("1_ibotj")
+
+[node name="TextureButton" type="TextureButton" parent="Control" unique_id=1363275248]
+texture_filter = 1
+layout_mode = 0
+offset_right = 72.0
+offset_bottom = 61.0
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("ButtonGroup_5wdep")
+shortcut = SubResource("Shortcut_elr85")
+texture_normal = ExtResource("1_nltto")
+texture_pressed = ExtResource("2_ibotj")
+stretch_mode = 0
+
+[node name="TextureRect" type="TextureRect" parent="Control/TextureButton" unique_id=1248118715]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 7.0
+offset_right = 60.0
+offset_bottom = 43.0
+texture = ExtResource("3_n5ude")
+
+[node name="Label" type="Label" parent="Control/TextureButton" unique_id=1356293472]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 31.0
+offset_right = 62.0
+offset_bottom = 57.0
+theme_override_colors/font_color = Color(0.35952553, 0.6591401, 0.6975595, 1)
+theme_override_font_sizes/font_size = 18
+text = "Q"
+
+[node name="TextureButton2" type="TextureButton" parent="Control" unique_id=1047391531]
+texture_filter = 1
+layout_mode = 0
+offset_left = 170.0
+offset_top = -2.0
+offset_right = 242.0
+offset_bottom = 59.0
+toggle_mode = true
+button_group = SubResource("ButtonGroup_5wdep")
+shortcut = SubResource("Shortcut_usuxc")
+texture_normal = ExtResource("1_nltto")
+texture_pressed = ExtResource("2_ibotj")
+stretch_mode = 0
+
+[node name="TextureRect" type="TextureRect" parent="Control/TextureButton2" unique_id=2125111694]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 7.0
+offset_right = 60.0
+offset_bottom = 43.0
+texture = ExtResource("4_y4yjw")
+
+[node name="Label" type="Label" parent="Control/TextureButton2" unique_id=1836966169]
+layout_mode = 0
+offset_left = 33.0
+offset_top = 34.0
+offset_right = 73.0
+offset_bottom = 89.0
+theme_override_colors/font_color = Color(0.35952553, 0.6591401, 0.6975595, 1)
+theme_override_font_sizes/font_size = 18
+text = "E
+"
+
+[node name="Tip" type="Control" parent="." unique_id=141415130]
+process_mode = 3
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -406.0
+offset_right = 406.0
+offset_bottom = 57.0
+grow_horizontal = 2
+script = ExtResource("6_m78vo")
+tip_label_scene = ExtResource("7_smcll")
+tip_sfx = ExtResource("8_mmixe")
+
+[node name="Dialogue" type="Control" parent="." unique_id=1126572692]
+process_mode = 3
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -333.0
+offset_top = -273.0
+offset_right = 321.0
+offset_bottom = -125.0
+grow_horizontal = 2
+grow_vertical = 0
+script = ExtResource("8_ryf15")
+blip_sfx = ExtResource("10_nt8jn")
+
+[node name="ColorRect" type="ColorRect" parent="Dialogue" unique_id=1634532153]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.47843137, 0.47843137, 0.47843137, 0.49411765)
+
+[node name="Label" type="Label" parent="Dialogue" unique_id=1558999663]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_elr85")
+autowrap_mode = 1
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Dialogue" unique_id=1366423798]
+visible = false
+layout_mode = 0
+offset_left = 662.0
+offset_top = 3.0
+offset_right = 799.0
+offset_bottom = 152.0
+
+[node name="UpgradeBtn" type="Button" parent="Dialogue/VBoxContainer" unique_id=1629239933]
+custom_minimum_size = Vector2(0, 30)
+custom_maximum_size = Vector2(200, -1)
+layout_mode = 2
+text = "Upgrade Weapon"
+
+[node name="HealBtn" type="Button" parent="Dialogue/VBoxContainer" unique_id=2053354290]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+text = "Heal"
+
+[node name="KeyBtn" type="Button" parent="Dialogue/VBoxContainer" unique_id=738076457]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+text = "Exchange for Chest Key"
+
+[node name="CancelBtn" type="Button" parent="Dialogue/VBoxContainer" unique_id=82739986]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+text = "Cancel"
+
+[node name="GameOver" type="Control" parent="." unique_id=1617589932]
+process_mode = 2
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("11_g0wmg")
+game_over_sfx = ExtResource("12_4vbiv")
+
+[node name="ColorRect" type="ColorRect" parent="GameOver" unique_id=61618317]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.17, 0.17, 0.17, 0.5882353)
+
+[node name="Label" type="Label" parent="GameOver" unique_id=1342126065]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -46.0
+offset_top = -11.5
+offset_right = 46.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.13, 0.13, 1)
+theme_override_font_sizes/font_size = 48
+text = "Game Over!"
+
+[node name="Button" type="Button" parent="GameOver" unique_id=2015745689]
+layout_mode = 0
+offset_left = 508.0
+offset_top = 403.0
+offset_right = 628.0
+offset_bottom = 456.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "Restart"
+
+[node name="PlayerHPBar" type="ProgressBar" parent="." unique_id=834415034]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.119
+anchor_right = 0.5
+anchor_bottom = 0.119
+offset_left = -486.0
+offset_top = -50.112
+offset_right = -207.0
+offset_bottom = -23.112
+grow_horizontal = 2
+tooltip_text = "HP："
+theme_override_styles/background = SubResource("StyleBoxFlat_5wdep")
+theme_override_styles/fill = SubResource("StyleBoxFlat_elr85")
+value = 100.0
+show_percentage = false
+script = ExtResource("13_3r70p")
+
+[node name="Label" type="Label" parent="PlayerHPBar" unique_id=714157330]
+layout_mode = 0
+offset_left = -79.0
+offset_top = -14.0
+offset_right = -20.0
+offset_bottom = 36.0
+theme_override_colors/font_color = Color(0.0002454828, 0.00024548278, 0.00024548278, 1)
+theme_override_font_sizes/font_size = 36
+text = "HP:"
+label_settings = SubResource("LabelSettings_3r70p")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="InventoryPanel" type="TextureRect" parent="." unique_id=1004450768]
+process_mode = 3
+visible = false
+layout_mode = 0
+offset_left = 118.0
+offset_top = 51.0
+offset_right = 958.0
+offset_bottom = 575.0
+texture = ExtResource("14_smy1h")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("15_lkjmk")
+
+[node name="GridContainer" type="GridContainer" parent="InventoryPanel" unique_id=260366241]
+layout_mode = 0
+offset_left = 226.0
+offset_top = 111.0
+offset_right = 618.0
+offset_bottom = 441.0
+columns = 3
+
+[node name="TextureRect4" type="TextureRect" parent="InventoryPanel/GridContainer" unique_id=2058576909]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+texture = ExtResource("16_d42i4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Icon" type="TextureRect" parent="InventoryPanel/GridContainer/TextureRect4" unique_id=1109228670]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CountLabel" type="Label" parent="InventoryPanel/GridContainer/TextureRect4" unique_id=575951546]
+layout_mode = 0
+offset_left = 69.0
+offset_top = 67.0
+offset_right = 106.0
+offset_bottom = 102.0
+theme_override_font_sizes/font_size = 26
+text = "1"
+label_settings = SubResource("LabelSettings_5wdep")
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="InventoryPanel/GridContainer" unique_id=597037834]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+texture = ExtResource("16_d42i4")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Icon" type="TextureRect" parent="InventoryPanel/GridContainer/TextureRect" unique_id=572542551]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CountLabel" type="Label" parent="InventoryPanel/GridContainer/TextureRect" unique_id=66414036]
+layout_mode = 0
+offset_left = 69.0
+offset_top = 67.0
+offset_right = 106.0
+offset_bottom = 102.0
+theme_override_font_sizes/font_size = 26
+text = "1"
+label_settings = SubResource("LabelSettings_5wdep")
+horizontal_alignment = 1
+
+[node name="TextureRect2" type="TextureRect" parent="InventoryPanel/GridContainer" unique_id=1914515077]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+texture = ExtResource("16_d42i4")
+expand_mode = 1
+
+[node name="Icon" type="TextureRect" parent="InventoryPanel/GridContainer/TextureRect2" unique_id=883698002]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CountLabel" type="Label" parent="InventoryPanel/GridContainer/TextureRect2" unique_id=1270027663]
+layout_mode = 0
+offset_left = 69.0
+offset_top = 67.0
+offset_right = 106.0
+offset_bottom = 102.0
+theme_override_font_sizes/font_size = 26
+text = "1"
+label_settings = SubResource("LabelSettings_5wdep")
+horizontal_alignment = 1
+
+[node name="TextureRect3" type="TextureRect" parent="InventoryPanel/GridContainer" unique_id=1585326528]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+texture = ExtResource("16_d42i4")
+expand_mode = 1
+
+[node name="Icon" type="TextureRect" parent="InventoryPanel/GridContainer/TextureRect3" unique_id=902728145]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CountLabel" type="Label" parent="InventoryPanel/GridContainer/TextureRect3" unique_id=2043702061]
+layout_mode = 0
+offset_left = 69.0
+offset_top = 67.0
+offset_right = 106.0
+offset_bottom = 102.0
+theme_override_font_sizes/font_size = 26
+text = "1"
+label_settings = SubResource("LabelSettings_5wdep")
+horizontal_alignment = 1
+
+[node name="TextureRect5" type="TextureRect" parent="InventoryPanel/GridContainer" unique_id=1087015190]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+texture = ExtResource("16_d42i4")
+expand_mode = 1
+
+[node name="Icon" type="TextureRect" parent="InventoryPanel/GridContainer/TextureRect5" unique_id=50199281]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CountLabel" type="Label" parent="InventoryPanel/GridContainer/TextureRect5" unique_id=1258207747]
+layout_mode = 0
+offset_left = 69.0
+offset_top = 67.0
+offset_right = 106.0
+offset_bottom = 102.0
+theme_override_font_sizes/font_size = 26
+text = "1"
+label_settings = SubResource("LabelSettings_5wdep")
+horizontal_alignment = 1
+
+[node name="TextureRect6" type="TextureRect" parent="InventoryPanel/GridContainer" unique_id=675811731]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+texture = ExtResource("16_d42i4")
+expand_mode = 1
+
+[node name="Icon" type="TextureRect" parent="InventoryPanel/GridContainer/TextureRect6" unique_id=1650093892]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CountLabel" type="Label" parent="InventoryPanel/GridContainer/TextureRect6" unique_id=272686504]
+layout_mode = 0
+offset_left = 69.0
+offset_top = 67.0
+offset_right = 106.0
+offset_bottom = 102.0
+theme_override_font_sizes/font_size = 26
+text = "1"
+label_settings = SubResource("LabelSettings_5wdep")
+horizontal_alignment = 1
+
+[node name="TextureButton" type="TextureButton" parent="InventoryPanel" unique_id=91339163]
+layout_mode = 0
+offset_left = 373.0
+offset_top = 370.0
+offset_right = 473.0
+offset_bottom = 455.0
+texture_normal = ExtResource("17_fcexb")
+ignore_texture_size = true
+stretch_mode = 5
+
+[connection signal="toggled" from="Control/TextureButton" to="Control" method="_on_weapon1_select"]
+[connection signal="toggled" from="Control/TextureButton2" to="Control" method="_on_weapon2_select"]
+[connection signal="pressed" from="Dialogue/VBoxContainer/UpgradeBtn" to="Dialogue" method="_on_upgrade_btn_pressed"]
+[connection signal="pressed" from="Dialogue/VBoxContainer/HealBtn" to="Dialogue" method="_on_heal_btn_pressed"]
+[connection signal="pressed" from="Dialogue/VBoxContainer/KeyBtn" to="Dialogue" method="_on_key_btn_pressed"]
+[connection signal="pressed" from="Dialogue/VBoxContainer/CancelBtn" to="Dialogue" method="_on_cancel_btn_pressed"]
+[connection signal="pressed" from="GameOver/Button" to="GameOver" method="_on_button_pressed"]
+[connection signal="pressed" from="InventoryPanel/TextureButton" to="InventoryPanel" method="_on_texture_button_pressed"]

@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://bvagsmk2ya0dw"]
+
+[ext_resource type="Texture2D" uid="uid://criy4gcs6foi4" path="res://Images/chest1.png" id="1_bagqn"]
+[ext_resource type="Script" uid="uid://bk2e8dd2nkc2b" path="res://Scripts/chest.gd" id="1_pmguq"]
+[ext_resource type="AudioStream" uid="uid://cybkro0vvrdxo" path="res://Audio/chest_open.wav" id="2_dq33m"]
+[ext_resource type="Texture2D" uid="uid://dae5idls0bwwf" path="res://Images/chest3.png" id="2_pmguq"]
+[ext_resource type="Texture2D" uid="uid://oit3unj8tt1" path="res://Images/chest2.png" id="3_dq33m"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_elr85"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_bagqn")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_bagqn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_pmguq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_dq33m")
+}],
+"loop": 0,
+"name": &"open",
+"speed": 3.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5wdep"]
+size = Vector2(380.00076, 230.00043)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_elr85"]
+size = Vector2(210.00006, 140.00003)
+
+[node name="Chest" type="Node2D" unique_id=1755986543]
+scale = Vector2(0.1, 0.1)
+script = ExtResource("1_pmguq")
+open_sfx = ExtResource("2_dq33m")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1568240883]
+texture_filter = 1
+position = Vector2(-12.400001, 2.6)
+scale = Vector2(0.2, 0.205)
+sprite_frames = SubResource("SpriteFrames_elr85")
+animation = &"open"
+autoplay = "default"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1881310397]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1531491812]
+position = Vector2(3.576278e-06, 5.0000167)
+scale = Vector2(0.99999785, 0.99999785)
+shape = SubResource("RectangleShape2D_5wdep")
+
+[node name="RigidBody2D" type="StaticBody2D" parent="." unique_id=1928169998]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=626612072]
+position = Vector2(-14.999996, 29.999989)
+scale = Vector2(0.99999964, 0.99999964)
+shape = SubResource("RectangleShape2D_elr85")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited"]

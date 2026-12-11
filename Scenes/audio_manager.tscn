@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://c7kddh5tean4o"]
+
+[ext_resource type="Script" uid="uid://cpbklwj73pqbo" path="res://Scripts/audio_manager.gd" id="1_4tj6f"]
+[ext_resource type="AudioStream" uid="uid://dgqiid5kcca1v" path="res://Audio/02. Lively City.mp3" id="2_hhwve"]
+
+[node name="AudioManager" type="Node" unique_id=1868811111]
+process_mode = 3
+script = ExtResource("1_4tj6f")
+
+[node name="BGMPlayer" type="AudioStreamPlayer" parent="." unique_id=994999980]
+stream = ExtResource("2_hhwve")
+autoplay = true

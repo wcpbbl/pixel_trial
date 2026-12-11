@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://ccqgklt1bcjht"]
+
+[ext_resource type="PackedScene" uid="uid://cj3fkeht2nnd7" path="res://Scenes/level1.tscn" id="1_wowpa"]
+[ext_resource type="PackedScene" uid="uid://cwyokbdbvlj3t" path="res://Scenes/player.tscn" id="2_qxrlw"]
+[ext_resource type="PackedScene" uid="uid://bgvhxkhj8ambv" path="res://Scenes/flower.tscn" id="3_wrm1d"]
+[ext_resource type="PackedScene" uid="uid://ded7utpb52io6" path="res://Scenes/ui.tscn" id="4_3dryh"]
+[ext_resource type="Script" uid="uid://cr5in2wnrfgt7" path="res://Scripts/scene_point.gd" id="5_wowpa"]
+[ext_resource type="PackedScene" uid="uid://cy88epaou2eqi" path="res://Scenes/level2.tscn" id="6_i6g32"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5wdep"]
+size = Vector2(24, 24)
+
+[node name="Game" type="Node2D" unique_id=58818291]
+y_sort_enabled = true
+
+[node name="Map" parent="." unique_id=555347289 instance=ExtResource("1_wowpa")]
+
+[node name="Borders" type="StaticBody2D" parent="Map/Borders" parent_id_path=PackedInt32Array(555347289, 637846610) index="4" unique_id=1014587451]
+
+[node name="Player" parent="." unique_id=425954423 instance=ExtResource("2_qxrlw")]
+visible = true
+position = Vector2(0, 2)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=868914354]
+visible = false
+zoom = Vector2(3, 3)
+limit_left = -210
+limit_top = -112
+limit_right = 210
+limit_bottom = 112
+limit_smoothed = true
+position_smoothing_speed = 3.0
+
+[node name="flowers" type="Node2D" parent="." unique_id=1264432189]
+y_sort_enabled = true
+
+[node name="flower" parent="flowers" unique_id=1700860305 instance=ExtResource("3_wrm1d")]
+position = Vector2(57, 24)
+
+[node name="flower2" parent="flowers" unique_id=809672389 instance=ExtResource("3_wrm1d")]
+position = Vector2(143, -39)
+
+[node name="flower3" parent="flowers" unique_id=1609773902 instance=ExtResource("3_wrm1d")]
+position = Vector2(55, 45)
+frame = 1
+frame_progress = 0.06424282
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1678859225]
+
+[node name="UI" parent="CanvasLayer" unique_id=148725044 instance=ExtResource("4_3dryh")]
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 1.0
+offset_bottom = 1.0
+
+[node name="ScenePoint" type="Area2D" parent="." unique_id=1695106849]
+script = ExtResource("5_wowpa")
+scene = ExtResource("6_i6g32")
+pos = Vector2(-215, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScenePoint" unique_id=828755117]
+position = Vector2(195, -1)
+shape = SubResource("RectangleShape2D_5wdep")
+
+[connection signal="area_entered" from="ScenePoint" to="ScenePoint" method="_on_area_entered"]
+
+[editable path="Map"]
