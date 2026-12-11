@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://cjkqrxdgol643"]
+
+[ext_resource type="Texture2D" uid="uid://dlac3m2xnv8ci" path="res://Images/NPC.png" id="1_evv4i"]
+[ext_resource type="Texture2D" uid="uid://dkwcpbbxo0ra" path="res://Images/I0.png" id="2_7u33h"]
+[ext_resource type="Script" uid="uid://dyoh73bbug0kd" path="res://Scripts/guide_npc.gd" id="2_hwvi1"]
+[ext_resource type="Texture2D" uid="uid://du5pq6lr7trmc" path="res://Images/I1.png" id="3_hwvi1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jhklk"]
+atlas = ExtResource("1_evv4i")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_isvqo"]
+atlas = ExtResource("1_evv4i")
+region = Rect2(0, 17, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5wdep"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jhklk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_isvqo")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 3.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_elr85"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_7u33h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_hwvi1")
+}],
+"loop": 1,
+"name": &"pressed",
+"speed": 3.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5wdep"]
+radius = 14.035668
+
+[node name="Guide_NPC" type="AnimatedSprite2D" unique_id=749074271]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_5wdep")
+autoplay = "default"
+frame_progress = 0.17029202
+script = ExtResource("2_hwvi1")
+
+[node name="KeyHint" type="AnimatedSprite2D" parent="." unique_id=2060035200]
+visible = false
+texture_filter = 1
+position = Vector2(0, -18)
+scale = Vector2(0.008, 0.008)
+sprite_frames = SubResource("SpriteFrames_elr85")
+animation = &"pressed"
+autoplay = "pressed"
+frame_progress = 0.47733277
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1916329244]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=588176274]
+position = Vector2(0, 1)
+shape = SubResource("CircleShape2D_5wdep")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited"]

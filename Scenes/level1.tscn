@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://cj3fkeht2nnd7"]
 
 [ext_resource type="TileSet" uid="uid://bupdijp3ljtst" path="res://Scenes/new_tile_set.tres" id="1_4hvuo"]
+[ext_resource type="PackedScene" uid="uid://cjkqrxdgol643" path="res://Scenes/guide_npc.tscn" id="2_vly50"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_5wdep"]
 distance = -112.0
@@ -55,3 +56,6 @@ shape = SubResource("WorldBoundaryShape2D_lt0s0")
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="Borders" unique_id=168348302]
 position = Vector2(1, 1)
 shape = SubResource("WorldBoundaryShape2D_usuxc")
+
+[node name="Guide_NPC" parent="." unique_id=749074271 instance=ExtResource("2_vly50")]
+position = Vector2(88, -26)

@@ -86,7 +86,7 @@ func _on_key_btn_pressed() -> void:
 		show_text("You already have the Key! Why are you still staring at me?",true)
 	elif InventoryManagement.get_item_count("Crystal")>=666:
 		show_text("666 Crystals well spent! Here's your shiny Chest Key!",true)
-		InventoryManagement.remove_item("Crystal", 20)
+		InventoryManagement.remove_item("Crystal", 666)
 		InventoryManagement.add_item("Key",1)
 		Tip.instance.show_tip("Get the key!")
 	else:
