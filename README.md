@@ -67,3 +67,8 @@ pixel\\\_trial/
 └── project.godot   # Godot 4.7 project configuration
 
 
+## Credits & Assets
+
+- **UI Assets (Partial)**: Inspired by / sourced from [Inventory UI pixelated pack](https://mxvvod.itch.io/inventory-ui-pixelated-pack) by `mxvvod` *(no explicit license listed on the itch.io page)*.
+- **Sound Effects (Partial)**: Retro 8-bit SFX generated with [sfxr.me](https://sfxr.me/).
+- **Other Custom Sprites, UI & Audio**: Generated with **Gemini** (title screen, buttons, treasure chest, key, crystal, golden turkey, inventory UI, and custom SFX).

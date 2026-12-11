@@ -11,17 +11,15 @@ var fire_point:Vector2 = Vector2(11,-1)
 static var power:int = 1
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	#根据人物朝向决定发射子弹位置
-	EventManager.change_dir.connect(
-		func(is_right):
-			fire_point = Vector2(11 if is_right else -11,-1)
-	)
-	#如果有powerup信号，就让power增加，最多不超5
-	EventManager.power_up.connect(
-		func():
-			power = power+1 if power<5 else 5
-	)
-
+	#防止切关ready重复执行
+	if not EventManager.change_dir.is_connected(_on_change_dir):
+		EventManager.change_dir.connect(_on_change_dir)
+	if not EventManager.power_up.is_connected(_on_power_up):
+		EventManager.power_up.connect(_on_power_up)
+func _on_power_up():
+	power=power+1 if power<5 else 5
+func _on_change_dir(is_right:bool):
+	fire_point=Vector2(11 if is_right else -11, -1)
 #创建子弹
 func create_bullet(dir:Vector2):
 	#反转子弹

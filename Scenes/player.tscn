@@ -238,6 +238,8 @@ radius = 8.0
 height = 20.0
 
 [node name="Player" type="CharacterBody2D" unique_id=425954423 groups=["Player"]]
+collision_layer = 2
+motion_mode = 1
 script = ExtResource("1_6t5aa")
 be_hit_sfx = ExtResource("7_pu2lt")
 

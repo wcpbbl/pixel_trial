@@ -38,6 +38,7 @@ size = Vector2(380.00076, 230.00043)
 size = Vector2(210.00006, 140.00003)
 
 [node name="Chest" type="Node2D" unique_id=1755986543]
+process_mode = 3
 scale = Vector2(0.1, 0.1)
 script = ExtResource("1_pmguq")
 open_sfx = ExtResource("2_dq33m")

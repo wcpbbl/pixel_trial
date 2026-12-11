@@ -10,7 +10,8 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	timer+=delta
-	if timer>1:
+	var spwan_fre:float = 1-(Weapon2.power)*0.1
+	if timer>spwan_fre:
 		timer=0
 		#最大敌人数也随着等级增加而提升（8→每级加8
 		var max_enemies:int =Weapon2.power*8
