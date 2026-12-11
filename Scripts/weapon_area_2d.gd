@@ -30,4 +30,4 @@ func _on_area_entered(area: Area2D) -> void:
 	 #判断进入区域的是否为敌人.（这里用的是设置分组的方法
 	if area.get_parent().is_in_group("Enemy"):
 		var enemy = area.get_parent()
-		enemy.get_hit(20,global_position)
+		enemy.get_hit(20,global_position,true)

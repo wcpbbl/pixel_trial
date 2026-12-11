@@ -60,6 +60,7 @@ shape = SubResource("RectangleShape2D_5wdep")
 [node name="RigidBody2D" type="StaticBody2D" parent="." unique_id=1928169998]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=626612072]
+process_mode = 3
 position = Vector2(-14.999996, 29.999989)
 scale = Vector2(0.99999964, 0.99999964)
 shape = SubResource("RectangleShape2D_elr85")

@@ -49,7 +49,7 @@ func check_enemy_overlap():
 	for area in body_area.get_overlapping_areas():
 		if area.name=="EnemyAttackArea":
 			#敵人攻擊力也隨武器等級提升
-			be_hit(10+(Weapon2.power-1)*5)	
+			be_hit(10+(Weapon2.power-1)*3)	
 func frame_changed():
 	if not ani:
 		return 
@@ -77,6 +77,7 @@ func be_hit(value:int):
 	#更新最新血量值
 	EventManager.player_hp_changed.emit(hp)
 
+#
 func _on_player_body_area_2d_area_entered(area: Area2D) -> void:
 	if area.name=="EnemyAttackArea":
-		be_hit(10+(Weapon2.power-1)*5)
+		be_hit(10+(Weapon2.power-1)*3)

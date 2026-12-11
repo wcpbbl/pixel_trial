@@ -1,5 +1,5 @@
 extends Node
-
+@onready var bgm_player:AudioStreamPlayer=$BGMPlayer
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -24,3 +24,9 @@ func play_sfx(stream:AudioStream)->void:
 	#finish信号连接销毁player
 	player.finished.connect(player.queue_free)
 	player.play()
+func set_bgm_pause(is_pause:bool):
+	bgm_player.stream_paused=is_pause
+	
+func restart_bgm() -> void:
+	bgm_player.stream_paused = false
+	bgm_player.play(0.0)

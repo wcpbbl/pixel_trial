@@ -15,4 +15,5 @@ func _on_texture_button_pressed() -> void:
 	AudioManager.play_sfx(start_sfx)
 	InventoryManagement.clear_all()
 	Weapon2.power=1
+	AudioManager.restart_bgm()
 	get_tree().change_scene_to_file("res://Scenes/game.tscn")

@@ -16,6 +16,7 @@ func _process(delta: float) -> void:
 			Dialogue.instance.show_text("The chest is locked! Get the key and open it!")
 
 func open_chest() -> void:
+	get_tree().paused=true
 	InventoryManagement.remove_item("Key", 1)
 	if open_sfx:
 		AudioManager.play_sfx(open_sfx)
@@ -24,6 +25,7 @@ func open_chest() -> void:
 	Tip.instance.show_tip("Found the Golden Turkey!")
 
 	await get_tree().create_timer(1.2).timeout
+	get_tree().paused=false
 	#等待1s后切换到游戏通关scene
 	get_tree().change_scene_to_file("res://Scenes/game_win.tscn")
 

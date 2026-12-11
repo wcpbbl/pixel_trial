@@ -25,6 +25,7 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 	if area.get_parent().is_in_group("Enemy"):
 		var enemy = area.get_parent()
 		#调用敌人受到伤害的方法
-		enemy.get_hit(10,global_position)
+		#子弹伤害每升一级加3
+		enemy.get_hit(10+(Weapon2.power-1)*3,global_position)
 		#销毁子弹
 		queue_free()

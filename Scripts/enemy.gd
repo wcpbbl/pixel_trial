@@ -74,7 +74,7 @@ func _physics_process(delta: float) -> void:
 		if hp_bar_timer<=0:
 			hp_bar.visible=false
 	
-func get_hit(value:int,player_position:Vector2):
+func get_hit(value:int,player_position:Vector2,is_weapon1:bool=false):
 	hp-=value
 	#更新血条并且设置1s显示时间
 	hp_bar.value=hp
@@ -82,6 +82,10 @@ func get_hit(value:int,player_position:Vector2):
 	hp_bar_timer=1.0
 	#敌人受到伤害还会变色，主要修改animateSprite2D的modulate属性HSV从0→增加再减回去
 	colorTimer=1
+	#如果用的是近战武器，敌人被打会往反方向弹开3像素
+	if is_weapon1:
+		var knockback_dir = (global_position - player_position).normalized()
+		move_and_collide(knockback_dir * 3)
 	#如果血量低于0 销毁
 	if hp<=0:
 		#播放死亡粒子特效
